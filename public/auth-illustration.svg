@@ -1,0 +1,36 @@
+<svg width="740" height="920" viewBox="0 0 740 920" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="740" height="920" rx="44" fill="url(#paint0_linear)"/>
+  <g opacity="0.2">
+    <circle cx="600" cy="142" r="118" fill="#8A7CFF"/>
+    <circle cx="171" cy="742" r="124" fill="#3F79FF"/>
+  </g>
+  <g opacity="0.12">
+    <path d="M-28 428C107.333 349.333 232.667 349.333 348 428C463.333 506.667 588.667 506.667 724 428" stroke="white" stroke-width="2"/>
+    <path d="M-28 478C107.333 399.333 232.667 399.333 348 478C463.333 556.667 588.667 556.667 724 478" stroke="white" stroke-width="2"/>
+  </g>
+  <rect x="84" y="84" width="104" height="104" rx="28" fill="url(#paint1_linear)"/>
+  <rect x="120" y="118" width="30" height="54" rx="15" transform="rotate(45 120 118)" fill="#FFD96E"/>
+  <rect x="138" y="136" width="30" height="54" rx="15" transform="rotate(45 138 136)" fill="#FF6E8B"/>
+  <rect x="94" y="416" width="552" height="106" rx="26" fill="white" fill-opacity="0.08" stroke="white" stroke-opacity="0.08"/>
+  <rect x="94" y="548" width="552" height="106" rx="26" fill="white" fill-opacity="0.08" stroke="white" stroke-opacity="0.08"/>
+  <rect x="94" y="680" width="552" height="106" rx="26" fill="white" fill-opacity="0.08" stroke="white" stroke-opacity="0.08"/>
+  <circle cx="134" cy="469" r="24" fill="white" fill-opacity="0.12"/>
+  <circle cx="134" cy="601" r="24" fill="white" fill-opacity="0.12"/>
+  <circle cx="134" cy="733" r="24" fill="white" fill-opacity="0.12"/>
+  <path d="M126 469H142" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M134 461L134 477" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M126 601H142" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M134 593L134 609" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M126 733H142" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M134 725L134 741" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+  <defs>
+    <linearGradient id="paint0_linear" x1="740" y1="0" x2="64" y2="880" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1E2374"/>
+      <stop offset="1" stop-color="#151B58"/>
+    </linearGradient>
+    <linearGradient id="paint1_linear" x1="188" y1="84" x2="84" y2="188" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#5E73FF"/>
+      <stop offset="1" stop-color="#6A4BFF"/>
+    </linearGradient>
+  </defs>
+</svg>

@@ -1,0 +1,39 @@
+<div class="app-shell" [class.auth-mode]="isAuthRoute()">
+  @if (!isAuthRoute()) {
+    <header class="topbar">
+      <a class="brand" routerLink="/dashboard">
+        <span class="brand-badge">M</span>
+        <div>
+          <strong>MedTracker</strong>
+          <small>Health management hub</small>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a routerLink="/dashboard" routerLinkActive="active-link">Dashboard</a>
+        <a routerLink="/members" routerLinkActive="active-link">People</a>
+        <a routerLink="/medicines" routerLinkActive="active-link">Medicines</a>
+        <a routerLink="/tracker" routerLinkActive="active-link">Today's Meds</a>
+        <a routerLink="/schedule" routerLinkActive="active-link">Schedules</a>
+        <a routerLink="/settings" routerLinkActive="active-link">Shared</a>
+      </nav>
+
+      <div class="session-panel">
+        <button class="install-button" type="button">Install App</button>
+        <div class="search-pill">Search medicines, people, notes</div>
+        <div class="profile-pill">
+          <span class="avatar-pill">{{ auth.currentUser()?.name?.charAt(0) || 'M' }}</span>
+          <div class="session-copy">
+            <span>{{ auth.currentUser()?.name }}</span>
+            <small>{{ auth.currentUser()?.role }}</small>
+          </div>
+        </div>
+        <button class="ghost-button" type="button" (click)="logout()">Logout</button>
+      </div>
+    </header>
+  }
+
+  <main class="content-shell">
+    <router-outlet />
+  </main>
+</div>
