@@ -1,6 +1,6 @@
-# MedTracker
+# DoseCare
 
-MedTracker is a full-stack medicine tracking starter built with Angular `21.2.x`, Node.js + Express, and Supabase Postgres. It gives you a solid portfolio-ready baseline for authentication, family member management, medicines, schedules, dose tracking, and caregiver invite preparation.
+DoseCare is a full-stack medicine tracking starter built with Angular `21.2.x`, Node.js + Express, and Supabase Postgres. It gives you a solid portfolio-ready baseline for authentication, family member management, medicines, schedules, dose tracking, and caregiver invite preparation.
 
 ## Stack
 
@@ -65,6 +65,31 @@ npm start
 ```
 
 The Angular app runs at `http://localhost:4200`.
+
+## Environment Setup
+
+Frontend environment files:
+
+- `src/environments/environment.local.ts`
+  Use for your local machine and local backend like `http://localhost:4000/api`
+- `src/environments/environment.development.ts`
+  Use for a shared development server or deployed dev API
+- `src/environments/environment.ts`
+  Use for production values
+
+Frontend commands:
+
+```bash
+npm run start:local
+npm run start:development
+npm run build:local
+npm run build:development
+```
+
+Backend template:
+
+- `backend.env.example`
+  Copy this into your future backend project as `.env`
 
 ## Main API Routes
 

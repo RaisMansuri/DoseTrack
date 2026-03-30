@@ -13,9 +13,12 @@ import { AuthService } from '../core/services/auth.service';
       <div class="auth-stage">
         <article class="auth-panel">
           <div class="auth-brand">
-            <span class="auth-brand-mark">M</span>
+            <span class="auth-brand-mark" aria-hidden="true">
+              <span class="brand-capsule brand-capsule-gold"></span>
+              <span class="brand-capsule brand-capsule-rose"></span>
+            </span>
             <div>
-              <strong>MedTracker</strong>
+              <strong>DoseCare</strong>
               <small>Health management</small>
             </div>
           </div>

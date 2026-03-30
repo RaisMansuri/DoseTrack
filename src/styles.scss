@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap');
 
 :root {
   --bg: #f4f7ff;
@@ -33,7 +33,7 @@ body {
   margin: 0;
   min-height: 100vh;
   color: var(--ink);
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: 'Manrope', sans-serif;
   background:
     linear-gradient(180deg, rgba(244, 247, 255, 0.88), rgba(245, 248, 255, 0.96)),
     url('/health-pattern.svg') center top / cover no-repeat fixed;
@@ -61,14 +61,14 @@ strong {
 
 h1,
 .auth-title {
-  font-family: 'Playfair Display', serif;
+  font-family: 'Fraunces', serif;
 }
 
 h2,
 h3,
 h4,
 strong {
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: 'Manrope', sans-serif;
 }
 
 a {
@@ -538,7 +538,15 @@ button:disabled {
   padding: 3rem 3rem 2.4rem;
   color: white;
   background:
-    linear-gradient(180deg, rgba(17, 21, 73, 0.24), rgba(17, 21, 73, 0.12)),
+    linear-gradient(180deg, rgba(17, 21, 73, 0.18), rgba(17, 21, 73, 0.12)),
+    url('/auth-illustration.svg') center / cover no-repeat;
+}
+
+.auth-panel-login {
+  background:
+    linear-gradient(180deg, rgba(15, 26, 96, 0.12), rgba(10, 22, 84, 0.08)),
+    radial-gradient(circle at 18% 18%, rgba(140, 126, 255, 0.26), transparent 24%),
+    radial-gradient(circle at 90% 8%, rgba(84, 120, 255, 0.22), transparent 22%),
     url('/auth-illustration.svg') center / cover no-repeat;
 }
 
@@ -547,8 +555,20 @@ button:disabled {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(circle at 80% 18%, rgba(118, 112, 255, 0.28), transparent 20%),
-    linear-gradient(180deg, rgba(17, 21, 73, 0.14), rgba(17, 21, 73, 0.28));
+    radial-gradient(circle at 80% 18%, rgba(118, 112, 255, 0.18), transparent 20%),
+    linear-gradient(180deg, rgba(17, 21, 73, 0.14), rgba(17, 21, 73, 0.3));
+}
+
+.auth-panel::after {
+  content: '';
+  position: absolute;
+  right: -3rem;
+  top: 2rem;
+  width: 16rem;
+  height: 16rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(126, 133, 255, 0.18), transparent 68%);
+  filter: blur(8px);
 }
 
 .auth-panel > * {
@@ -563,15 +583,48 @@ button:disabled {
 }
 
 .auth-brand-mark {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  position: relative;
+  display: inline-block;
   width: 5rem;
   height: 5rem;
   border-radius: 1.6rem;
   background: linear-gradient(135deg, #5a72ff, #7048ff);
   box-shadow: 0 18px 30px rgba(95, 102, 255, 0.34);
+  overflow: hidden;
+}
+
+.auth-brand strong {
+  display: block;
   font-size: 2rem;
+  letter-spacing: -0.05em;
+}
+
+.auth-brand small {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.92rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.brand-capsule {
+  position: absolute;
+  width: 1.45rem;
+  height: 3.1rem;
+  border-radius: 999px;
+  transform: rotate(40deg);
+}
+
+.brand-capsule-gold {
+  top: 0.95rem;
+  left: 1.35rem;
+  background: linear-gradient(180deg, #ffd56d, #d5a948);
+}
+
+.brand-capsule-rose {
+  top: 1.05rem;
+  left: 2.25rem;
+  background: linear-gradient(180deg, #ff7c98, #e7557a);
 }
 
 .auth-brand small,
@@ -587,7 +640,7 @@ button:disabled {
 .auth-title {
   margin: 0;
   font-size: clamp(2.8rem, 4vw, 4.35rem);
-  line-height: 0.94;
+  line-height: 0.96;
 }
 
 .auth-highlight {
@@ -632,6 +685,7 @@ button:disabled {
 .auth-form-panel h2 {
   margin: 0;
   font-size: 3rem;
+  font-family: 'Fraunces', serif;
 }
 
 .auth-inline-grid {
@@ -650,6 +704,8 @@ button:disabled {
 }
 
 .auth-tab {
+  appearance: none;
+  border: 0;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -658,6 +714,8 @@ button:disabled {
   color: #6b7592;
   font-weight: 700;
   text-align: center;
+  background: transparent;
+  cursor: pointer;
 }
 
 .auth-tab.active {
@@ -667,7 +725,7 @@ button:disabled {
 }
 
 .auth-tab.disabled {
-  opacity: 0.76;
+  opacity: 0.9;
 }
 
 .auth-action {
@@ -680,6 +738,45 @@ button:disabled {
   margin-top: 1.35rem;
   text-align: center;
   color: var(--muted);
+}
+
+.auth-glass-card,
+.otp-panel {
+  margin-top: 1.35rem;
+  padding: 1rem 1.1rem;
+  border-radius: 1.1rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+}
+
+.otp-panel {
+  margin-top: 0;
+  border-color: rgba(126, 143, 194, 0.14);
+  background: rgba(244, 247, 255, 0.74);
+}
+
+.auth-glass-card strong,
+.otp-panel strong {
+  display: block;
+  margin-bottom: 0.35rem;
+}
+
+.otp-hint {
+  margin: 0.5rem 0 0;
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.link-button {
+  appearance: none;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--primary);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
 }
 
 .auth-agreement {

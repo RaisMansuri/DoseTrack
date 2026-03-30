@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { AuthService } from '../core/services/auth.service';
@@ -11,63 +11,86 @@ import { AuthService } from '../core/services/auth.service';
   template: `
     <section class="auth-layout">
       <div class="auth-stage">
-        <article class="auth-panel">
+        <article class="auth-panel auth-panel-login">
           <div class="auth-brand">
-            <span class="auth-brand-mark">M</span>
+            <span class="auth-brand-mark" aria-hidden="true">
+              <span class="brand-capsule brand-capsule-gold"></span>
+              <span class="brand-capsule brand-capsule-rose"></span>
+            </span>
             <div>
-              <strong>MedTracker</strong>
-              <small>Health management</small>
+              <strong>DoseCare</strong>
+              <small>Care routines simplified</small>
             </div>
           </div>
 
           <div class="auth-copy">
-            <p class="eyebrow">Secure access</p>
+            <p class="eyebrow">Flexible sign in</p>
             <h1 class="auth-title">
-              Your health,
-              <span class="auth-highlight">always in sight.</span>
+              Your care plan,
+              <span class="auth-highlight">always within reach.</span>
             </h1>
             <p class="auth-note">
-              A calmer way to manage reminders, family medicines, and daily treatment routines from one private space.
+              Sign in with a password or a one-time code and keep medicine schedules, reminders, and family updates in
+              one place.
             </p>
           </div>
 
           <div class="auth-step-list">
             <article class="auth-step">
-              <span class="auth-step-index">RM</span>
+              <span class="auth-step-index">01</span>
               <div>
-                <strong>Daily reminders</strong>
-                <p class="auth-note">Track time-sensitive doses without opening multiple apps.</p>
+                <strong>OTP-ready access</strong>
+                <p class="auth-note">Useful for caregivers or shared devices when you want a lighter login flow.</p>
               </div>
             </article>
             <article class="auth-step">
-              <span class="auth-step-index">ST</span>
+              <span class="auth-step-index">02</span>
               <div>
-                <strong>Smart stock view</strong>
-                <p class="auth-note">See low-stock medicines before a refill becomes urgent.</p>
+                <strong>Medicine timeline</strong>
+                <p class="auth-note">Track doses, schedule slots, and stock changes from the same dashboard.</p>
               </div>
             </article>
             <article class="auth-step">
-              <span class="auth-step-index">SH</span>
+              <span class="auth-step-index">03</span>
               <div>
-                <strong>Family sharing</strong>
-                <p class="auth-note">Keep caregivers and loved ones aligned around one schedule.</p>
+                <strong>Family-linked records</strong>
+                <p class="auth-note">Stay coordinated with relatives, patients, and caregivers more comfortably.</p>
               </div>
             </article>
           </div>
 
-          <p class="auth-footer">Built for portfolio presentation and real-world healthcare flows.</p>
+          <div class="auth-glass-card">
+            <strong>DoseCare preview</strong>
+            <p class="auth-note">
+              The backend now supports OTP request and verify routes, and development mode can still show the code for testing.
+            </p>
+          </div>
         </article>
 
         <article class="auth-form-panel">
           <div>
             <p class="eyebrow">Welcome back</p>
             <h2>Sign in</h2>
-            <p class="muted-copy">Access your secure medication dashboard.</p>
+            <p class="muted-copy">Choose a password login or request a one-time code.</p>
           </div>
 
           <div class="auth-tabs">
-            <div class="auth-tab active">Email & Password</div>
-            <div class="auth-tab disabled">Email & OTP</div>
+            <button
+              type="button"
+              class="auth-tab"
+              [class.active]="mode() === 'password'"
+              (click)="switchMode('password')"
+            >
+              Email & Password
+            </button>
+            <button
+              type="button"
+              class="auth-tab"
+              [class.active]="mode() === 'otp'"
+              (click)="switchMode('otp')"
+            >
+              Email & OTP
+            </button>
           </div>
 
           <form [formGroup]="form" (ngSubmit)="submit()" class="form-grid">
@@ -76,26 +99,68 @@ import { AuthService } from '../core/services/auth.service';
               <input type="email" formControlName="email" placeholder="you@example.com" />
             </label>
 
-            <label class="field full-span">
-              <div class="aligned-row">
-                <span>Password</span>
-                <a routerLink="/register">Need an account?</a>
-              </div>
-              <input type="password" formControlName="password" placeholder="Enter your password" />
-            </label>
+            @if (mode() === 'password') {
+              <label class="field full-span">
+                <div class="aligned-row">
+                  <span>Password</span>
+                  <a routerLink="/register">Need an account?</a>
+                </div>
+                <input type="password" formControlName="password" placeholder="Enter your password" />
+              </label>
 
-            <label class="auth-agreement full-span">
-              <input type="checkbox" checked />
-              <span>Keep me signed in on this device.</span>
-            </label>
+              <label class="auth-agreement full-span">
+                <input type="checkbox" checked />
+                <span>Keep me signed in on this device.</span>
+              </label>
+            } @else {
+              @if (!otpSent()) {
+                <div class="otp-panel full-span">
+                  <strong>Request your one-time code</strong>
+                  <p class="muted-copy">We will send a 6-digit OTP to your email for quick sign in.</p>
+                </div>
+              } @else {
+                <label class="field full-span">
+                  <div class="aligned-row">
+                    <span>One-time password</span>
+                    <button type="button" class="link-button" (click)="requestOtp()">Resend code</button>
+                  </div>
+                  <input type="text" maxlength="6" formControlName="otp" placeholder="Enter 6-digit OTP" />
+                </label>
+
+                <div class="otp-panel full-span">
+                  <strong>Code sent</strong>
+                  <p class="muted-copy">{{ otpStatus() }}</p>
+                  @if (otpHint()) {
+                    <p class="otp-hint">Demo OTP: {{ otpHint() }}</p>
+                  }
+                </div>
+              }
+            }
+
+            @if (success()) {
+              <p class="status-text success-text full-span">{{ success() }}</p>
+            }
 
             @if (error()) {
               <p class="status-text error-text full-span">{{ error() }}</p>
             }
 
-            <button class="primary-button auth-action full-span" type="submit" [disabled]="form.invalid || loading()">
-              {{ loading() ? 'Signing in...' : 'Sign In to Dashboard' }}
-            </button>
+            @if (mode() === 'password') {
+              <button class="primary-button auth-action full-span" type="submit" [disabled]="passwordDisabled()">
+                {{ loading() ? 'Signing in...' : 'Sign In to Dashboard' }}
+              </button>
+            } @else if (!otpSent()) {
+              <button class="primary-button auth-action full-span" type="button" [disabled]="otpRequestDisabled()" (click)="requestOtp()">
+                {{ loading() ? 'Sending OTP...' : 'Send OTP' }}
+              </button>
+            } @else {
+              <div class="auth-inline-grid full-span">
+                <button class="outline-button auth-action" type="button" (click)="switchMode('password')">Use Password</button>
+                <button class="primary-button auth-action" type="submit" [disabled]="otpVerifyDisabled()">
+                  {{ loading() ? 'Verifying...' : 'Verify OTP' }}
+                </button>
+              </div>
+            }
           </form>
 
           <p class="auth-helper">
@@ -111,28 +176,135 @@ export class LoginPage {
   private readonly fb = inject(FormBuilder);
   private readonly authService = inject(AuthService);
 
+  protected readonly mode = signal<'password' | 'otp'>('password');
   protected readonly loading = signal(false);
+  protected readonly otpSent = signal(false);
   protected readonly error = signal('');
+  protected readonly success = signal('');
+  protected readonly otpHint = signal('');
+  protected readonly otpStatus = signal('');
   protected readonly form = this.fb.nonNullable.group({
     email: ['', [Validators.required, Validators.email]],
-    password: ['', [Validators.required, Validators.minLength(8)]]
+    password: ['', [Validators.required, Validators.minLength(8)]],
+    otp: ['', [Validators.minLength(6)]]
   });
 
-  protected submit(): void {
-    if (this.form.invalid) {
-      this.form.markAllAsTouched();
+  protected readonly passwordDisabled = computed(() => {
+    const emailControl = this.form.controls.email;
+    const passwordControl = this.form.controls.password;
+    return this.loading() || emailControl.invalid || passwordControl.invalid;
+  });
+
+  protected readonly otpRequestDisabled = computed(() => {
+    const emailControl = this.form.controls.email;
+    return this.loading() || emailControl.invalid;
+  });
+
+  protected readonly otpVerifyDisabled = computed(() => {
+    const emailControl = this.form.controls.email;
+    const otpControl = this.form.controls.otp;
+    return this.loading() || emailControl.invalid || otpControl.value.trim().length !== 6;
+  });
+
+  protected switchMode(mode: 'password' | 'otp'): void {
+    this.mode.set(mode);
+    this.error.set('');
+    this.success.set('');
+    this.otpHint.set('');
+    this.otpStatus.set('');
+    this.otpSent.set(false);
+    this.form.controls.otp.setValue('');
+  }
+
+  protected requestOtp(): void {
+    const emailControl = this.form.controls.email;
+    emailControl.markAsTouched();
+
+    if (emailControl.invalid) {
+      this.error.set('Enter a valid email address before requesting OTP.');
       return;
     }
 
     this.loading.set(true);
     this.error.set('');
+    this.success.set('');
 
-    this.authService.login(this.form.getRawValue()).subscribe({
-      next: () => this.loading.set(false),
+    this.authService.requestOtp(emailControl.value).subscribe({
+      next: (response) => {
+        this.loading.set(false);
+        this.otpSent.set(true);
+        this.otpStatus.set(response.message);
+        this.otpHint.set(response.debugOtp || '');
+        this.success.set('OTP sent successfully.');
+      },
       error: (error) => {
         this.loading.set(false);
-        this.error.set(error.error?.message || 'Unable to sign in right now.');
+        this.error.set(error.error?.message || 'Unable to send OTP right now.');
       }
     });
+  }
+
+  protected submit(): void {
+    if (this.mode() === 'otp') {
+      this.verifyOtp();
+      return;
+    }
+
+    if (this.form.controls.email.invalid || this.form.controls.password.invalid) {
+      this.form.controls.email.markAsTouched();
+      this.form.controls.password.markAsTouched();
+      return;
+    }
+
+    this.loading.set(true);
+    this.error.set('');
+    this.success.set('');
+
+    this.authService
+      .login({
+        email: this.form.controls.email.value,
+        password: this.form.controls.password.value
+      })
+      .subscribe({
+        next: () => this.loading.set(false),
+        error: (error) => {
+          this.loading.set(false);
+          this.error.set(error.error?.message || 'Unable to sign in right now.');
+        }
+      });
+  }
+
+  private verifyOtp(): void {
+    if (!this.otpSent()) {
+      this.requestOtp();
+      return;
+    }
+
+    const emailControl = this.form.controls.email;
+    const otpControl = this.form.controls.otp;
+    emailControl.markAsTouched();
+    otpControl.markAsTouched();
+
+    if (emailControl.invalid || otpControl.value.trim().length !== 6) {
+      this.error.set('Enter the 6-digit OTP sent to your email.');
+      return;
+    }
+
+    this.loading.set(true);
+    this.error.set('');
+    this.success.set('');
+
+    this.authService
+      .verifyOtp({
+        email: emailControl.value,
+        otp: otpControl.value.trim()
+      })
+      .subscribe({
+        next: () => this.loading.set(false),
+        error: (error) => {
+          this.loading.set(false);
+          this.error.set(error.error?.message || 'Unable to verify OTP right now.');
+        }
+      });
   }
 }

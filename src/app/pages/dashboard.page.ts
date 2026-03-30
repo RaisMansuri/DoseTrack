@@ -183,7 +183,7 @@ export class DashboardPage {
   protected readonly authName = signal('Care Team');
 
   constructor() {
-    const storedUser = localStorage.getItem('medtracker_user');
+    const storedUser = localStorage.getItem('dosecare_user');
     if (storedUser) {
       try {
         const user = JSON.parse(storedUser) as { name?: string };
