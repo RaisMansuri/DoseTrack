@@ -13,10 +13,14 @@ import { InviteService } from '../core/services/invite.service';
       <article class="page-hero">
         <div>
           <p class="eyebrow">Shared access</p>
-          <h1 class="page-title">Grant caregiver access with a cleaner workflow.</h1>
-          <p class="page-subtitle">Styled after your references, but simplified around the current invite-token backend.</p>
+          <h1 class="page-title">Grant caregiver access with a clear workflow.</h1>
+          <p class="page-subtitle">Invite caregivers, confirm the current API target, and keep access notes in one place.</p>
         </div>
-        <button class="outline-button" type="button">Shared With Me</button>
+        <article class="hero-note-card">
+          <span class="hero-note-label">Current capability</span>
+          <strong class="hero-note-value">Invites are generated as secure tokens from the backend.</strong>
+          <p class="hero-note-copy">Email delivery can be layered on later without changing this screen's overall flow.</p>
+        </article>
       </article>
 
       <section class="board-grid">
@@ -47,6 +51,13 @@ import { InviteService } from '../core/services/invite.service';
               <p class="status-text success-text full-span">{{ message() }}</p>
             }
 
+            @if (inviteToken()) {
+              <div class="token-card full-span">
+                <strong>Latest invite token</strong>
+                <code class="token-value">{{ inviteToken() }}</code>
+              </div>
+            }
+
             @if (error()) {
               <p class="status-text error-text full-span">{{ error() }}</p>
             }
@@ -57,40 +68,39 @@ import { InviteService } from '../core/services/invite.service';
           </form>
         </article>
 
-        <article class="table-shell">
+        <article class="panel soft-panel">
           <div class="section-heading">
             <div>
-              <p class="eyebrow">People with access</p>
-              <h2>Project notes</h2>
+              <p class="eyebrow">Sharing notes</p>
+              <h2>Current setup</h2>
             </div>
             <span class="pill success">1 active</span>
           </div>
 
-          <div class="data-table">
-            <div class="table-head" style="grid-template-columns: 1.1fr 1fr 0.8fr 0.9fr;">
-              <div>User</div>
-              <div>Permission</div>
-              <div>Status</div>
-              <div>Notes</div>
+          <div class="list-stack">
+            <div class="info-card">
+              <div class="aligned-row">
+                <strong>Configured API target</strong>
+                <span class="pill success">Ready</span>
+              </div>
+              <p class="card-note">{{ apiBaseUrl }}</p>
             </div>
-            <article class="data-row" style="grid-template-columns: 1.1fr 1fr 0.8fr 0.9fr;">
-              <div>
-                <strong>Configured environment</strong>
-                <p>{{ apiBaseUrl }}</p>
+
+            <div class="info-card">
+              <div class="aligned-row">
+                <strong>Invite delivery</strong>
+                <span class="pill warning">Manual send</span>
               </div>
-              <span class="pill">Manage medicines</span>
-              <span class="pill success">Ready</span>
-              <p class="muted-copy">Supabase uses <code>DATABASE_URL</code> on the Express side.</p>
-            </article>
-            <article class="data-row" style="grid-template-columns: 1.1fr 1fr 0.8fr 0.9fr;">
-              <div>
-                <strong>Email delivery</strong>
-                <p>Resend or SMTP next</p>
+              <p class="card-note">The current flow creates and returns a token. SMTP or Resend can be added later for email delivery.</p>
+            </div>
+
+            <div class="info-card">
+              <div class="aligned-row">
+                <strong>Backend note</strong>
+                <span class="pill">Supabase</span>
               </div>
-              <span class="pill warning">Pending</span>
-              <span class="pill warning">Todo</span>
-              <p class="muted-copy">The current flow stores the invite token and returns it to the UI.</p>
-            </article>
+              <p class="card-note">The API is expected to use <code>DATABASE_URL</code> on the server side for persistence.</p>
+            </div>
           </div>
         </article>
       </section>
@@ -105,6 +115,7 @@ export class SettingsPage {
   protected readonly saving = signal(false);
   protected readonly error = signal('');
   protected readonly message = signal('');
+  protected readonly inviteToken = signal('');
   protected readonly form = this.fb.nonNullable.group({
     caregiver_email: ['', [Validators.required, Validators.email]]
   });
@@ -118,11 +129,13 @@ export class SettingsPage {
     this.saving.set(true);
     this.error.set('');
     this.message.set('');
+    this.inviteToken.set('');
 
     this.inviteService.createCaregiverInvite(this.form.getRawValue()).subscribe({
       next: (response) => {
         this.saving.set(false);
-        this.message.set(`${response.message} Invite token: ${response.invite_token}`);
+        this.message.set(response.message);
+        this.inviteToken.set(response.invite_token);
         this.form.reset({ caregiver_email: '' });
       },
       error: (error) => {

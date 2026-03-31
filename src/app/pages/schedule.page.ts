@@ -19,7 +19,11 @@ import { ScheduleItem } from '../models/schedule.model';
           <h1 class="page-title">Build routines for every medicine.</h1>
           <p class="page-subtitle">Morning, afternoon, night, or custom timing with recurring frequency rules.</p>
         </div>
-        <button class="primary-button" type="button">Create Schedule</button>
+        <article class="hero-note-card">
+          <span class="hero-note-label">Routine builder</span>
+          <strong class="hero-note-value">Use clear time slots for the most readable daily tracker.</strong>
+          <p class="hero-note-copy">Recurring schedules become much easier to review once medicines already have dosage and stock set.</p>
+        </article>
       </article>
 
       <section class="board-grid">
@@ -101,14 +105,14 @@ import { ScheduleItem } from '../models/schedule.model';
             <div class="panel soft-panel status-text">No active schedules found for today.</div>
           } @else {
             <div class="data-table">
-              <div class="table-head" style="grid-template-columns: 1.3fr 1fr 0.9fr 0.9fr;">
+              <div class="table-head table-cols-schedule">
                 <div>Medicine</div>
                 <div>Person and Time</div>
                 <div>Frequency</div>
                 <div>Status</div>
               </div>
               @for (item of todaySchedule(); track item.id) {
-                <article class="data-row" style="grid-template-columns: 1.3fr 1fr 0.9fr 0.9fr;">
+                <article class="data-row table-cols-schedule">
                   <div>
                     <strong>{{ item.medicine_name }}</strong>
                     <p>{{ item.dosage }} - {{ item.time_slot | titlecase }}</p>

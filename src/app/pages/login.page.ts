@@ -60,9 +60,9 @@ import { AuthService } from '../core/services/auth.service';
           </div>
 
           <div class="auth-glass-card">
-            <strong>DoseCare preview</strong>
+            <strong>Care made simpler</strong>
             <p class="auth-note">
-              The backend now supports OTP request and verify routes, and development mode can still show the code for testing.
+              Keep daily routines, reminders, and caregiver access organized without losing the calm feel of a simple sign-in flow.
             </p>
           </div>
         </article>
@@ -71,7 +71,7 @@ import { AuthService } from '../core/services/auth.service';
           <div>
             <p class="eyebrow">Welcome back</p>
             <h2>Sign in</h2>
-            <p class="muted-copy">Choose a password login or request a one-time code.</p>
+            <p class="muted-copy">Choose a password or request a one-time code for quicker caregiver access.</p>
           </div>
 
           <div class="auth-tabs">

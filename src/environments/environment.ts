@@ -2,6 +2,6 @@ export const environment = {
   name: 'production',
   production: true,
   appName: 'DoseCare',
-  apiBaseUrl: 'https://your-production-api-url/api',
+  apiBaseUrl: 'http://localhost:4000/api',
   enableMockOtpLogin: false
 };

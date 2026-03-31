@@ -17,7 +17,7 @@ import { ScheduleItem } from '../models/schedule.model';
         <div>
           <p class="eyebrow">Dashboard overview</p>
           <h1 class="page-title">Good to see you, {{ authName() }}.</h1>
-          <p class="page-subtitle">A cleaner daily snapshot of people, medicines, schedules, and low-stock risk.</p>
+          <p class="page-subtitle">Stay on top of today's doses, household activity, and low-stock medicines in one view.</p>
         </div>
         <div class="aligned-row wrap">
           <a class="outline-button" routerLink="/tracker">Log dose</a>
@@ -109,13 +109,13 @@ import { ScheduleItem } from '../models/schedule.model';
             <div class="panel soft-panel status-text">No schedules yet. Add your first medicine and schedule to populate this view.</div>
           } @else {
             <div class="data-table">
-              <div class="table-head" style="grid-template-columns: 1.3fr 1fr 0.9fr;">
+              <div class="table-head table-cols-dashboard">
                 <div>Medicine</div>
                 <div>Person and Time</div>
                 <div>Status</div>
               </div>
               @for (item of todaySchedule(); track item.id) {
-                <article class="data-row" style="grid-template-columns: 1.3fr 1fr 0.9fr;">
+                <article class="data-row table-cols-dashboard">
                   <div>
                     <strong>{{ item.medicine_name }}</strong>
                     <p>{{ item.dosage }} - {{ item.time_slot | titlecase }}</p>
@@ -160,10 +160,10 @@ import { ScheduleItem } from '../models/schedule.model';
               </div>
               <div class="info-card">
                 <div class="aligned-row">
-                  <strong>Next improvement</strong>
-                  <span class="pill">Phase 2</span>
+                  <strong>Plan ahead</strong>
+                  <span class="pill">Focus</span>
                 </div>
-                <p class="card-note">Add notifications, PWA install prompts, and a proper caregiver invite flow.</p>
+                <p class="card-note">Check pending doses in the tracker and review any medicines nearing their stock limit.</p>
               </div>
             </div>
           }

@@ -58,14 +58,14 @@ import { AuthService } from '../core/services/auth.service';
             </article>
           </div>
 
-          <p class="auth-footer">A strong portfolio starter with space to grow into a full PWA.</p>
+          <p class="auth-footer">Set up your health workspace in a few calm, guided steps.</p>
         </article>
 
         <article class="auth-form-panel">
           <div>
             <p class="eyebrow">Create account</p>
             <h2>Get started</h2>
-            <p class="muted-copy">Use the same backend flow with a more polished registration experience.</p>
+            <p class="muted-copy">Create the main household account or start with a caregiver role.</p>
           </div>
 
           <form [formGroup]="form" (ngSubmit)="submit()" class="form-grid">

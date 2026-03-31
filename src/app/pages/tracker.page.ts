@@ -16,7 +16,7 @@ import { ScheduleItem } from '../models/schedule.model';
         <div>
           <p class="eyebrow">Today's medicines</p>
           <h1 class="page-title">Track doses across the day.</h1>
-          <p class="page-subtitle">A time-slot layout inspired by your reference, but with a softer blue clinical dashboard style.</p>
+          <p class="page-subtitle">Review each scheduled dose by time of day and update it as taken, missed, or skipped.</p>
         </div>
         <div class="aligned-row wrap">
           <button class="outline-button" type="button" (click)="load()">Refresh</button>
@@ -69,21 +69,25 @@ import { ScheduleItem } from '../models/schedule.model';
               <h2>{{ countSlot('morning') }} doses</h2>
             </div>
           </div>
-          @for (item of slotItems('morning'); track item.id) {
-            <article class="slot-card">
-              <div class="space-between">
-                <div>
-                  <strong>{{ item.medicine_name }}</strong>
-                  <p>{{ item.member_name }} - {{ item.scheduled_time }}</p>
+          @if (slotItems('morning').length === 0) {
+            <div class="empty-state compact">No morning doses scheduled for today.</div>
+          } @else {
+            @for (item of slotItems('morning'); track item.id) {
+              <article class="slot-card">
+                <div class="space-between">
+                  <div>
+                    <strong>{{ item.medicine_name }}</strong>
+                    <p>{{ item.member_name }} - {{ item.scheduled_time }}</p>
+                  </div>
+                  <span class="pill" [class.success]="item.today_status === 'taken'" [class.warning]="!item.today_status">{{ item.today_status || 'Pending' }}</span>
                 </div>
-                <span class="pill" [class.success]="item.today_status === 'taken'" [class.warning]="!item.today_status">{{ item.today_status || 'Pending' }}</span>
-              </div>
-              <div class="row-actions" style="margin-top: 0.9rem;">
-                <button class="mini-button" type="button" (click)="mark(item.id, 'taken')">Taken</button>
-                <button class="mini-button" type="button" (click)="mark(item.id, 'missed')">Missed</button>
-                <button class="mini-button" type="button" (click)="mark(item.id, 'skipped')">Skipped</button>
-              </div>
-            </article>
+                <div class="row-actions" style="margin-top: 0.9rem;">
+                  <button class="mini-button" type="button" (click)="mark(item.id, 'taken')">Taken</button>
+                  <button class="mini-button" type="button" (click)="mark(item.id, 'missed')">Missed</button>
+                  <button class="mini-button" type="button" (click)="mark(item.id, 'skipped')">Skipped</button>
+                </div>
+              </article>
+            }
           }
         </article>
 
@@ -94,21 +98,25 @@ import { ScheduleItem } from '../models/schedule.model';
               <h2>{{ countSlot('afternoon') }} doses</h2>
             </div>
           </div>
-          @for (item of slotItems('afternoon'); track item.id) {
-            <article class="slot-card">
-              <div class="space-between">
-                <div>
-                  <strong>{{ item.medicine_name }}</strong>
-                  <p>{{ item.member_name }} - {{ item.scheduled_time }}</p>
+          @if (slotItems('afternoon').length === 0) {
+            <div class="empty-state compact">No afternoon doses scheduled for today.</div>
+          } @else {
+            @for (item of slotItems('afternoon'); track item.id) {
+              <article class="slot-card">
+                <div class="space-between">
+                  <div>
+                    <strong>{{ item.medicine_name }}</strong>
+                    <p>{{ item.member_name }} - {{ item.scheduled_time }}</p>
+                  </div>
+                  <span class="pill" [class.success]="item.today_status === 'taken'" [class.warning]="!item.today_status">{{ item.today_status || 'Pending' }}</span>
                 </div>
-                <span class="pill" [class.success]="item.today_status === 'taken'" [class.warning]="!item.today_status">{{ item.today_status || 'Pending' }}</span>
-              </div>
-              <div class="row-actions" style="margin-top: 0.9rem;">
-                <button class="mini-button" type="button" (click)="mark(item.id, 'taken')">Taken</button>
-                <button class="mini-button" type="button" (click)="mark(item.id, 'missed')">Missed</button>
-                <button class="mini-button" type="button" (click)="mark(item.id, 'skipped')">Skipped</button>
-              </div>
-            </article>
+                <div class="row-actions" style="margin-top: 0.9rem;">
+                  <button class="mini-button" type="button" (click)="mark(item.id, 'taken')">Taken</button>
+                  <button class="mini-button" type="button" (click)="mark(item.id, 'missed')">Missed</button>
+                  <button class="mini-button" type="button" (click)="mark(item.id, 'skipped')">Skipped</button>
+                </div>
+              </article>
+            }
           }
         </article>
 
@@ -119,21 +127,54 @@ import { ScheduleItem } from '../models/schedule.model';
               <h2>{{ countSlot('night') }} doses</h2>
             </div>
           </div>
-          @for (item of slotItems('night'); track item.id) {
-            <article class="slot-card">
-              <div class="space-between">
-                <div>
-                  <strong>{{ item.medicine_name }}</strong>
-                  <p>{{ item.member_name }} - {{ item.scheduled_time }}</p>
+          @if (slotItems('night').length === 0) {
+            <div class="empty-state compact">No night doses scheduled for today.</div>
+          } @else {
+            @for (item of slotItems('night'); track item.id) {
+              <article class="slot-card">
+                <div class="space-between">
+                  <div>
+                    <strong>{{ item.medicine_name }}</strong>
+                    <p>{{ item.member_name }} - {{ item.scheduled_time }}</p>
+                  </div>
+                  <span class="pill" [class.success]="item.today_status === 'taken'" [class.warning]="!item.today_status">{{ item.today_status || 'Pending' }}</span>
                 </div>
-                <span class="pill" [class.success]="item.today_status === 'taken'" [class.warning]="!item.today_status">{{ item.today_status || 'Pending' }}</span>
-              </div>
-              <div class="row-actions" style="margin-top: 0.9rem;">
-                <button class="mini-button" type="button" (click)="mark(item.id, 'taken')">Taken</button>
-                <button class="mini-button" type="button" (click)="mark(item.id, 'missed')">Missed</button>
-                <button class="mini-button" type="button" (click)="mark(item.id, 'skipped')">Skipped</button>
-              </div>
-            </article>
+                <div class="row-actions" style="margin-top: 0.9rem;">
+                  <button class="mini-button" type="button" (click)="mark(item.id, 'taken')">Taken</button>
+                  <button class="mini-button" type="button" (click)="mark(item.id, 'missed')">Missed</button>
+                  <button class="mini-button" type="button" (click)="mark(item.id, 'skipped')">Skipped</button>
+                </div>
+              </article>
+            }
+          }
+        </article>
+
+        <article class="slot-column">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Custom</p>
+              <h2>{{ countSlot('custom') }} doses</h2>
+            </div>
+          </div>
+          @if (slotItems('custom').length === 0) {
+            <div class="empty-state compact">No custom-time doses scheduled for today.</div>
+          } @else {
+            @for (item of slotItems('custom'); track item.id) {
+              <article class="slot-card">
+                <div class="space-between">
+                  <div>
+                    <strong>{{ item.medicine_name }}</strong>
+                    <p>{{ item.member_name }} - {{ item.scheduled_time }}</p>
+                  </div>
+                  <span class="pill" [class.success]="item.today_status === 'taken'" [class.warning]="!item.today_status">{{ item.today_status || 'Pending' }}</span>
+                </div>
+                <div class="row-actions" style="margin-top: 0.9rem;">
+                  <button class="mini-button" type="button" (click)="mark(item.id, 'taken')">Taken</button>
+                  <button class="mini-button" type="button" (click)="mark(item.id, 'missed')">Missed</button>
+                  <button class="mini-button" type="button" (click)="mark(item.id, 'skipped')">Skipped</button>
+                </div>
+              </article>
+            }
           }
         </article>
 
@@ -146,7 +187,7 @@ import { ScheduleItem } from '../models/schedule.model';
           </div>
 
           @if (history().length === 0) {
-            <p class="status-text">Dose history will appear here after the first tracked action.</p>
+            <div class="empty-state compact">Dose history will appear here after the first tracked action.</div>
           } @else {
             @for (entry of history(); track entry.id) {
               <article class="slot-card">

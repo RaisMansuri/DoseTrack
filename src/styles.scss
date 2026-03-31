@@ -5,6 +5,7 @@
   --surface: rgba(255, 255, 255, 0.94);
   --surface-soft: rgba(250, 252, 255, 0.84);
   --surface-tint: rgba(245, 247, 255, 0.95);
+  --surface-strong: rgba(255, 255, 255, 0.98);
   --ink: #18233f;
   --muted: #7b87a8;
   --border: rgba(126, 143, 194, 0.18);
@@ -16,6 +17,7 @@
   --danger: #ff5c75;
   --shadow-lg: 0 24px 60px rgba(37, 53, 118, 0.12);
   --shadow-md: 0 18px 36px rgba(37, 53, 118, 0.08);
+  --shadow-sm: 0 14px 28px rgba(37, 53, 118, 0.05);
   --radius-xl: 2rem;
   --radius-lg: 1.4rem;
   --radius-md: 1rem;
@@ -32,6 +34,7 @@ html {
 body {
   margin: 0;
   min-height: 100vh;
+  line-height: 1.5;
   color: var(--ink);
   font-family: 'Manrope', sans-serif;
   background:
@@ -82,6 +85,10 @@ textarea {
   font: inherit;
 }
 
+button {
+  border: 0;
+}
+
 input,
 select,
 textarea {
@@ -92,6 +99,11 @@ textarea {
   background: white;
   color: var(--ink);
   transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #9ba6c1;
 }
 
 input:focus,
@@ -107,9 +119,16 @@ button:disabled {
   cursor: not-allowed;
 }
 
+code {
+  padding: 0.15rem 0.45rem;
+  border-radius: 0.45rem;
+  background: rgba(92, 78, 246, 0.08);
+  color: var(--primary);
+}
+
 .page-shell {
   display: grid;
-  gap: 1.35rem;
+  gap: 1.45rem;
 }
 
 .page-hero,
@@ -117,16 +136,18 @@ button:disabled {
 .table-shell,
 .hero-stat-card,
 .action-chip,
-.auth-form-panel {
+.auth-form-panel,
+.hero-note-card,
+.slot-column {
   border: 1px solid var(--border);
   box-shadow: var(--shadow-md);
 }
 
 .page-hero {
   display: flex;
-  align-items: center;
+  align-items: stretch;
   justify-content: space-between;
-  gap: 1rem;
+  gap: 1.25rem;
   padding: 1.6rem 1.8rem;
   border-radius: 1.8rem;
   background:
@@ -144,7 +165,8 @@ button:disabled {
 .muted-copy,
 .data-row p,
 .card-note,
-.status-text {
+.status-text,
+.hero-note-copy {
   color: var(--muted);
 }
 
@@ -159,9 +181,7 @@ button:disabled {
 
 .primary-button,
 .secondary-button,
-.outline-button,
-.install-button {
-  border: 0;
+.outline-button {
   border-radius: 1rem;
   padding: 0.9rem 1.1rem;
   cursor: pointer;
@@ -188,18 +208,49 @@ button:disabled {
 .primary-button:hover,
 .secondary-button:hover,
 .outline-button:hover,
-.install-button:hover {
+.mini-button:hover {
   transform: translateY(-1px);
 }
 
-.panel {
-  padding: 1.4rem;
+.panel,
+.table-shell {
+  overflow: hidden;
   border-radius: var(--radius-lg);
   background: var(--surface);
 }
 
+.panel {
+  padding: 1.4rem;
+}
+
 .soft-panel {
   background: var(--surface-soft);
+}
+
+.hero-note-card {
+  min-width: min(320px, 100%);
+  padding: 1.2rem 1.25rem;
+  border-radius: 1.35rem;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(243, 247, 255, 0.98));
+}
+
+.hero-note-label {
+  display: block;
+  color: #6e7bd8;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.hero-note-value {
+  display: block;
+  margin-top: 0.5rem;
+  font-size: 1.2rem;
+}
+
+.hero-note-copy {
+  margin: 0.45rem 0 0;
 }
 
 .section-heading {
@@ -308,12 +359,6 @@ button:disabled {
   gap: 1rem;
 }
 
-.table-shell {
-  overflow: hidden;
-  border-radius: 1.5rem;
-  background: white;
-}
-
 .table-toolbar {
   display: flex;
   align-items: center;
@@ -321,16 +366,44 @@ button:disabled {
   gap: 1rem;
   padding: 1.1rem 1.2rem;
   border-bottom: 1px solid rgba(126, 143, 194, 0.12);
+  background: rgba(251, 252, 255, 0.92);
 }
 
-.toolbar-field {
-  flex: 1;
-  max-width: 34rem;
+.toolbar-note strong {
+  display: block;
+  margin-bottom: 0.15rem;
 }
 
-.toolbar-actions {
+.toolbar-note p {
+  margin: 0;
+}
+
+.toolbar-stat-group {
   display: flex;
   gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.toolbar-stat {
+  min-width: 6.25rem;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid rgba(126, 143, 194, 0.12);
+  border-radius: 1rem;
+  background: white;
+}
+
+.toolbar-stat span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.toolbar-stat strong {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 1.1rem;
 }
 
 .data-table {
@@ -359,6 +432,30 @@ button:disabled {
   background: rgba(255, 255, 255, 0.95);
 }
 
+.data-row strong {
+  display: block;
+}
+
+.data-row p {
+  margin: 0.2rem 0 0;
+}
+
+.table-cols-dashboard {
+  grid-template-columns: 1.3fr 1fr 0.9fr;
+}
+
+.table-cols-members {
+  grid-template-columns: 1.3fr 0.85fr 0.9fr 0.8fr;
+}
+
+.table-cols-medicines {
+  grid-template-columns: 1.45fr 0.85fr 1fr 0.95fr 0.8fr;
+}
+
+.table-cols-schedule {
+  grid-template-columns: 1.3fr 1fr 0.9fr 0.9fr;
+}
+
 .row-actions {
   display: flex;
   gap: 0.55rem;
@@ -373,6 +470,7 @@ button:disabled {
   background: white;
   color: var(--primary);
   cursor: pointer;
+  transition: transform 180ms ease, box-shadow 180ms ease;
 }
 
 .mini-button.danger {
@@ -446,7 +544,7 @@ button:disabled {
   border: 1px solid var(--border);
   border-radius: 1.25rem;
   background: white;
-  box-shadow: 0 16px 28px rgba(37, 53, 118, 0.05);
+  box-shadow: var(--shadow-sm);
 }
 
 .info-card h3 {
@@ -481,15 +579,14 @@ button:disabled {
 }
 
 .slot-grid {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
 }
 
 .slot-column {
   padding: 1rem;
   border-radius: 1.4rem;
-  border: 1px solid var(--border);
   background: rgba(255, 255, 255, 0.82);
-  box-shadow: 0 16px 28px rgba(37, 53, 118, 0.05);
+  box-shadow: var(--shadow-sm);
 }
 
 .slot-column.dark {
@@ -498,8 +595,15 @@ button:disabled {
 }
 
 .slot-column.dark .muted-copy,
-.slot-column.dark .card-note {
+.slot-column.dark .card-note,
+.slot-column.dark .status-text {
   color: rgba(255, 255, 255, 0.72);
+}
+
+.slot-column.dark .empty-state {
+  border-color: rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.74);
 }
 
 .slot-card {
@@ -512,6 +616,32 @@ button:disabled {
 
 .slot-card + .slot-card {
   margin-top: 0.75rem;
+}
+
+.empty-state {
+  padding: 1.15rem;
+  border: 1px dashed rgba(126, 143, 194, 0.24);
+  border-radius: 1rem;
+  background: rgba(247, 249, 255, 0.78);
+  color: var(--muted);
+}
+
+.empty-state.compact {
+  margin-top: 0.9rem;
+  padding: 0.95rem;
+}
+
+.token-card {
+  padding: 1rem 1.05rem;
+  border-radius: 1rem;
+  border: 1px solid rgba(24, 181, 107, 0.16);
+  background: rgba(24, 181, 107, 0.08);
+}
+
+.token-value {
+  display: block;
+  margin-top: 0.5rem;
+  overflow-wrap: anywhere;
 }
 
 .auth-layout {
@@ -705,7 +835,6 @@ button:disabled {
 
 .auth-tab {
   appearance: none;
-  border: 0;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -722,10 +851,6 @@ button:disabled {
   background: white;
   color: var(--ink);
   box-shadow: 0 10px 18px rgba(37, 53, 118, 0.08);
-}
-
-.auth-tab.disabled {
-  opacity: 0.9;
 }
 
 .auth-action {
@@ -770,7 +895,6 @@ button:disabled {
 
 .link-button {
   appearance: none;
-  border: 0;
   padding: 0;
   background: transparent;
   color: var(--primary);
@@ -804,13 +928,6 @@ button:disabled {
   color: #d2395d;
 }
 
-code {
-  padding: 0.15rem 0.45rem;
-  border-radius: 0.45rem;
-  background: rgba(92, 78, 246, 0.08);
-  color: var(--primary);
-}
-
 @media (max-width: 1180px) {
   .stats-grid,
   .slot-grid {
@@ -825,9 +942,7 @@ code {
 @media (max-width: 980px) {
   .auth-stage,
   .form-grid,
-  .auth-inline-grid,
-  .stack-grid,
-  .page-hero {
+  .auth-inline-grid {
     grid-template-columns: 1fr;
   }
 
@@ -840,16 +955,25 @@ code {
     min-height: auto;
   }
 
-  .page-hero {
-    align-items: flex-start;
+  .page-hero,
+  .section-heading,
+  .table-toolbar,
+  .toolbar-stat-group,
+  .space-between,
+  .aligned-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-note-card {
+    min-width: 0;
   }
 }
 
 @media (max-width: 720px) {
   .stats-grid,
   .slot-grid,
-  .table-head,
-  .data-row {
+  .quick-actions {
     grid-template-columns: 1fr;
   }
 
@@ -857,16 +981,17 @@ code {
     display: none;
   }
 
-  .data-row {
-    gap: 0.45rem;
+  .data-row,
+  .table-cols-dashboard,
+  .table-cols-members,
+  .table-cols-medicines,
+  .table-cols-schedule {
+    grid-template-columns: 1fr;
   }
 
-  .table-toolbar,
-  .toolbar-actions,
-  .space-between,
-  .aligned-row {
-    flex-direction: column;
-    align-items: stretch;
+  .data-row {
+    gap: 0.5rem;
+    align-items: flex-start;
   }
 
   .auth-layout {

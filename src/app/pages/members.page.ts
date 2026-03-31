@@ -16,7 +16,11 @@ import { FamilyMember } from '../models/member.model';
           <h1 class="page-title">Manage family members and caregivers.</h1>
           <p class="page-subtitle">Create profiles first, then assign medicines, schedules, and shared access.</p>
         </div>
-        <button class="primary-button" type="button">Add Person</button>
+        <article class="hero-note-card">
+          <span class="hero-note-label">Recommended flow</span>
+          <strong class="hero-note-value">Add a person before medicines and schedules.</strong>
+          <p class="hero-note-copy">These profiles become the foundation for stock tracking, reminders, and daily dose logs.</p>
+        </article>
       </article>
 
       <section class="stats-grid">
@@ -89,14 +93,14 @@ import { FamilyMember } from '../models/member.model';
             <div class="panel soft-panel status-text">No profiles yet. Create your first family member to start assigning medicines.</div>
           } @else {
             <div class="data-table">
-              <div class="table-head" style="grid-template-columns: 1.3fr 0.8fr 0.9fr 0.8fr;">
+              <div class="table-head table-cols-members">
                 <div>Person</div>
                 <div>Relation</div>
                 <div>Age</div>
                 <div>Status</div>
               </div>
               @for (member of members(); track member.id) {
-                <article class="data-row" style="grid-template-columns: 1.3fr 0.8fr 0.9fr 0.8fr;">
+                <article class="data-row table-cols-members">
                   <div>
                     <strong>{{ member.member_name }}</strong>
                     <p>Created for ongoing medicine tracking</p>

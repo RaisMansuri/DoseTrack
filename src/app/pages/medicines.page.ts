@@ -19,7 +19,11 @@ import { Medicine } from '../models/medicine.model';
           <h1 class="page-title">Track medicines for every family member.</h1>
           <p class="page-subtitle">Inventory, dosage, reminder slot, and low-stock visibility in one place.</p>
         </div>
-        <button class="primary-button" type="button">Add Medicine</button>
+        <article class="hero-note-card">
+          <span class="hero-note-label">Inventory health</span>
+          <strong class="hero-note-value">Link every medicine to a person and a low-stock threshold.</strong>
+          <p class="hero-note-copy">That gives the dashboard and tracker cleaner, more trustworthy context.</p>
+        </article>
       </article>
 
       <section class="stats-grid">
@@ -48,16 +52,19 @@ import { Medicine } from '../models/medicine.model';
       <section class="board-grid">
         <article class="table-shell">
           <div class="table-toolbar">
-            <div class="toolbar-field">
-              <input type="text" placeholder="Search medicines..." />
+            <div class="toolbar-note">
+              <strong>Medicine overview</strong>
+              <p class="muted-copy">A clean list of current prescriptions, assigned members, dosage details, and stock status.</p>
             </div>
-            <div class="toolbar-actions">
-              <select>
-                <option>All People</option>
-              </select>
-              <select>
-                <option>All Slots</option>
-              </select>
+            <div class="toolbar-stat-group">
+              <div class="toolbar-stat">
+                <span>People covered</span>
+                <strong>{{ members().length }}</strong>
+              </div>
+              <div class="toolbar-stat">
+                <span>Low stock</span>
+                <strong>{{ lowStockCount() }}</strong>
+              </div>
             </div>
           </div>
 
@@ -65,16 +72,15 @@ import { Medicine } from '../models/medicine.model';
             <div class="panel soft-panel status-text">No medicines yet. Add one from the side panel to populate this list.</div>
           } @else {
             <div class="data-table">
-              <div class="table-head" style="grid-template-columns: 1.4fr 0.8fr 1fr 0.9fr 0.8fr 0.9fr;">
+              <div class="table-head table-cols-medicines">
                 <div>Medicine Name</div>
                 <div>Person</div>
                 <div>Dosage</div>
                 <div>Stock</div>
                 <div>Status</div>
-                <div>Actions</div>
               </div>
               @for (medicine of medicines(); track medicine.id) {
-                <article class="data-row" style="grid-template-columns: 1.4fr 0.8fr 1fr 0.9fr 0.8fr 0.9fr;">
+                <article class="data-row table-cols-medicines">
                   <div>
                     <strong>{{ medicine.medicine_name }}</strong>
                     <p>{{ medicine.instructions || 'No special instructions yet.' }}</p>
@@ -91,10 +97,6 @@ import { Medicine } from '../models/medicine.model';
                   <span class="pill" [class.warning]="medicine.stock_quantity <= medicine.low_stock_threshold" [class.success]="medicine.stock_quantity > medicine.low_stock_threshold">
                     {{ medicine.stock_quantity <= medicine.low_stock_threshold ? 'Low' : 'OK' }}
                   </span>
-                  <div class="row-actions">
-                    <button class="mini-button" type="button">Edit</button>
-                    <button class="mini-button danger" type="button">Delete</button>
-                  </div>
                 </article>
               }
             </div>
